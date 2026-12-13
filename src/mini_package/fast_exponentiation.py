@@ -1,5 +1,4 @@
-
-def _validate_input(number: int | float, power: int) -> None:
+def _validate_input(number: float, power: int) -> None:
     """Validate the base and exponent for fast exponentiation"""
     if type(number) not in (int, float):
         raise TypeError("Number must be an integer or float")
@@ -11,9 +10,7 @@ def _validate_input(number: int | float, power: int) -> None:
         raise ValueError("Power must be non-negative")
 
 
-def fast_exponentiation_iterative(
-    number: int | float, power: int
-) -> int | float:
+def fast_exponentiation_iterative(number: float, power: int) -> int | float:
     """Calculate a power using iterative exponentiation by squaring"""
     _validate_input(number, power)
 
@@ -29,15 +26,11 @@ def fast_exponentiation_iterative(
     return result
 
 
-def fast_exponentiation_recursive(
-    number: int | float, power: int
-) -> int | float:
+def fast_exponentiation_recursive(number: float, power: int) -> int | float:
     """Calculate a power using recursive exponentiation by squaring"""
     _validate_input(number, power)
 
-    def recursion_method(
-        number: int | float, power: int
-    ) -> int | float:
+    def recursion_method(number: float, power: int) -> int | float:
         """Calculate a power recursively using the half-power result"""
         if power == 0:
             return 1

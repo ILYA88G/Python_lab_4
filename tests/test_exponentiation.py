@@ -1,4 +1,3 @@
-
 from collections.abc import Callable
 
 import pytest
@@ -62,7 +61,7 @@ def test_fast_exponentiation_float_values(
     power: int,
     expected: float,
 ) -> None:
-    """Check exponentiation results for floating-point bases."""
+    """Check exponentiation results for floating-point bases"""
     assert function(number, power) == pytest.approx(expected)
 
 
@@ -79,7 +78,7 @@ def test_fast_exponentiation_invalid_base(
     function: Callable[..., int | float],
     number: object,
 ) -> None:
-    """Check that invalid base types raise TypeError."""
+    """Check that invalid base types raise TypeError"""
     with pytest.raises(TypeError):
         function(number, 3)
 
@@ -97,7 +96,7 @@ def test_fast_exponentiation_invalid_power_type(
     function: Callable[..., int | float],
     power: object,
 ) -> None:
-    """Check that non-integer exponents raise TypeError."""
+    """Check that non-integer exponents raise TypeError"""
     with pytest.raises(TypeError):
         function(2, power)
 

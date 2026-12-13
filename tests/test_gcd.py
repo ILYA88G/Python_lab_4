@@ -37,7 +37,7 @@ def test_gcd_correct_values(
     number_2: int,
     expected: int,
 ) -> None:
-    """Check GCD results for valid integer inputs."""
+    """Check GCD results for valid integer inputs"""
     assert function(number_1, number_2) == expected
 
 
@@ -64,6 +64,6 @@ def test_gcd_invalid_types(
     number_1: object,
     number_2: object,
 ) -> None:
-    """Check that non-integer arguments raise TypeError."""
+    """Check that non-integer arguments raise TypeError"""
     with pytest.raises(TypeError):
         function(number_1, number_2)

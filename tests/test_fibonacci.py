@@ -1,4 +1,3 @@
-
 from collections.abc import Callable
 
 import pytest
@@ -29,7 +28,7 @@ def test_fibonacci_correct_values(
     number: int,
     expected: int,
 ) -> None:
-    """Check Fibonacci results for valid input values."""
+    """Check Fibonacci results for valid input values"""
     assert function(number) == expected
 
 
@@ -46,7 +45,7 @@ def test_fibonacci_negative_input(
     function: Callable[[int], int],
     number: int,
 ) -> None:
-    """Check that negative numbers raise ValueError."""
+    """Check that negative numbers raise ValueError"""
     with pytest.raises(ValueError):
         function(number)
 
@@ -64,6 +63,6 @@ def test_fibonacci_invalid_type(
     function: Callable[[int], int],
     number: object,
 ) -> None:
-    """Check that non-integer input raises TypeError."""
+    """Check that non-integer input raises TypeError"""
     with pytest.raises(TypeError):
         function(number)

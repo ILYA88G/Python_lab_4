@@ -1,4 +1,3 @@
-
 import pytest
 
 from mini_package.stack import Stack

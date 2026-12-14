@@ -1,4 +1,3 @@
-
 import pytest
 
 from mini_package.merge_sort import merge_sort

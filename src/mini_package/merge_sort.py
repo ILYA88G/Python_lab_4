@@ -1,5 +1,6 @@
 import math
 
+
 def _validate_input(numbers: list[int | float]) -> None:
     """Validate the input list for sorting"""
     if not isinstance(numbers, list):
@@ -11,10 +12,6 @@ def _validate_input(numbers: list[int | float]) -> None:
 
         if type(number) is float and math.isnan(number):
             raise ValueError("NaN values are not supported")
-
-
-
-import math
 
 
 def _validate_input(numbers: list[int | float]) -> None:

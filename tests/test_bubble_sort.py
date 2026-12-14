@@ -1,4 +1,3 @@
-
 import pytest
 
 from mini_package.bubble_sort import bubble_sort

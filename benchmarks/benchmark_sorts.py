@@ -1,19 +1,17 @@
-
 import csv
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
 from mini_package.bubble_sort import bubble_sort
-from mini_package.merge_sort import merge_sort
 from mini_package.data_generators import (
-    generate_random_data,
-    generate_sorted_data,
-    generate_reverse_sorted_data,
-    generate_nearly_sorted_data,
     generate_duplicates_data,
+    generate_nearly_sorted_data,
+    generate_random_data,
+    generate_reverse_sorted_data,
+    generate_sorted_data,
 )
-
+from mini_package.merge_sort import merge_sort
 
 SIZES = [100, 1000, 10000]
 REPEATS = 5
@@ -40,14 +38,16 @@ def run_benchmark() -> None:
     with output_path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
 
-        writer.writerow([
-            "algorithm",
-            "data_type",
-            "size",
-            "repetition",
-            "seed",
-            "time_ms",
-        ])
+        writer.writerow(
+            [
+                "algorithm",
+                "data_type",
+                "size",
+                "repetition",
+                "seed",
+                "time_ms",
+            ]
+        )
 
         for data_type, generator in GENERATORS.items():
             for size in SIZES:
@@ -71,20 +71,20 @@ def run_benchmark() -> None:
                         elapsed_ms = (end - start) * 1000
 
                         if result != expected:
-                            raise AssertionError(
-                                f"{name} produced incorrect results"
-                            )
+                            raise AssertionError(f"{name} produced incorrect results")
 
                         times[name].append(elapsed_ms)
 
-                        writer.writerow([
-                            name,
-                            data_type,
-                            size,
-                            repetition + 1,
-                            seed,
-                            elapsed_ms,
-                        ])
+                        writer.writerow(
+                            [
+                                name,
+                                data_type,
+                                size,
+                                repetition + 1,
+                                seed,
+                                elapsed_ms,
+                            ]
+                        )
 
                 bubble_mean = mean(times["bubble_sort"])
                 merge_mean = mean(times["merge_sort"])

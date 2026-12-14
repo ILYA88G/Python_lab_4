@@ -203,3 +203,18 @@ def test_stack_mixed_operations() -> None:
     assert stack.pop() == "first"
     assert stack.is_empty() is True
     assert len(stack) == 0
+
+
+def test_stack_bool() -> None:
+    """Check the boolean value of empty and non-empty stacks"""
+    stack = Stack()
+
+    assert bool(stack) is False
+
+    stack.push(10)
+
+    assert bool(stack) is True
+
+    stack.pop()
+
+    assert bool(stack) is False
